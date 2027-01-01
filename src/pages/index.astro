@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { hasAsset, hasVideo } from '../lib/media.mjs';
+import CreativeExplorer from '../components/CreativeExplorer.astro';
+import PortfolioVideo from '../components/PortfolioVideo.astro';
+import mediaScript from '../scripts/media-controls.js?raw';
+const showMedia = hasAsset('world-1600.webp') && hasAsset('world-800.webp') && hasAsset('ecology-1400.webp') && hasAsset('ecology-800.webp');
+const films = [
+  { title: 'Chiranjeevi Hanuman — The Eternal', label: 'Professional film · selected contributions', href: '/work/hanuman/', poster: 'hanuman.jpg', aspect: 'hanuman' },
+  { title: 'SWALLOW', label: 'Narrative film · director’s cut', href: '/work/swallow/', poster: 'swallow.jpg', aspect: 'swallow' },
+  { title: 'ABABIL EPIC', label: 'Cinematic film', href: '/work/ababil/', poster: 'ababil.jpg', aspect: 'ababil' },
+];
+const shots = [
+  { time: '00:15', title: 'In the mountains', href: 'https://youtu.be/_Z6Rw-4HBe4?t=15' },
+  { time: '00:36', title: 'Bound from above', href: 'https://youtu.be/_Z6Rw-4HBe4?t=36' },
+  { time: '00:40', title: 'Fire and action', href: 'https://youtu.be/_Z6Rw-4HBe4?t=40' },
+  { time: '00:44', title: 'The Himalayan sequence', href: 'https://youtu.be/_Z6Rw-4HBe4?t=44' },
+  { time: '01:02', title: 'Supporting the mountain', href: 'https://youtu.be/_Z6Rw-4HBe4?t=62' },
+];
+---
+<Base title="Chetturu Khaleel — AI Creative" description="Cinematic work, creative research and software by Chetturu Khaleel, AI Creative and AI Artist.">
+
+
+  <section class="field-hero" id="work" aria-labelledby="field-title">
+    {showMedia && <img class="field-hero-image" src="/media/world-1600.webp" srcset="/media/world-800.webp 800w, /media/world-1600.webp 1600w" sizes="100vw" width="1600" height="685" alt="" fetchpriority="high"/>}
+    <div class="field-hero-wash" aria-hidden="true"></div>
+    <div class="field-hero-content wrap">
+      <p class="eyebrow">Chetturu Khaleel <span>/</span> AI Creative · AI Artist</p>
+      <h1 id="field-title">Worlds made<br/><em>to be felt.</em></h1>
+      <div class="field-hero-foot"><p>Film, visual worlds and creative research—made through image-making, direction and experimentation.</p><a href="#films">Enter the work <span aria-hidden="true">↓</span></a></div>
+      <span class="field-index" aria-hidden="true">FIELD NOTES&nbsp; / &nbsp;01</span>
+    </div>
+  </section>
+
+  <section class="field-films wrap" id="films" aria-labelledby="films-title">
+    <header class="field-section-head"><p class="eyebrow">01 / Selected films</p><h2 id="films-title">Three ways into<br/><em>the frame.</em></h2><p>One collaborative production and two film projects.</p></header>
+    <div class="field-film-lineup">
+      {films.map((film, index) => <a class:list={["field-film", `field-film-${film.aspect}`]} href={film.href} data-film-preview={hasVideo(film.aspect) ? film.aspect : undefined} data-reveal>
+        <span class="field-film-image">
+          {hasAsset(film.poster) && <img src={`/media/${film.poster}`} width={film.aspect === 'ababil' ? 1280 : film.aspect === 'swallow' ? 1280 : 1024} height={film.aspect === 'ababil' ? 548 : 720} loading={index === 0 ? 'eager' : 'lazy'} alt=""/>}
+          <span class="field-film-play" aria-hidden="true">↗</span>
+        </span>
+        <span class="field-film-meta"><span>{film.label}</span><strong>{film.title}</strong><span class="field-film-number">0{index + 1}</span></span>
+      </a>)}
+    </div>
+    <div class="field-hanuman-strip"><div><p class="eyebrow">Hanuman Eternal / selected shot contributions</p><a href="https://youtu.be/_Z6Rw-4HBe4">Watch official teaser on YouTube ↗</a></div><ol>{shots.map(shot => <li><a href={shot.href}><span>{shot.time}</span>{shot.title}<b aria-hidden="true">↗</b></a></li>)}</ol></div>
+  </section>
+
+  <div class="field-explorer-band">
+    <div class="wrap"><div class="field-explorer-label"><p class="eyebrow">02 / Open index</p><p>Choose a project to explore.</p></div><CreativeExplorer showMedia={showMedia}/></div>
+  </div>
+
+  <section class="field-world" aria-labelledby="field-world-title">
+    <div class="field-world-head wrap"><p class="eyebrow">03 / World-building</p><h2 id="field-world-title">Build a place<br/><em>with its own logic.</em></h2><p>From a monumental mineral landscape to a living coast, these studies use scale, material and atmosphere to make a world feel inhabited.</p></div>
+    {showMedia && <div class="field-world-diptych">
+      <a href="/work/world-building/?scene=terrain" class="field-world-image field-world-rock"><img src="/media/world-1600.webp" srcset="/media/world-800.webp 800w, /media/world-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 65vw" width="1600" height="685" loading="lazy" alt="Monumental rocky landscape with natural stone bridges, mineral pools and distant mountains"/><span>01 / Mineral valley</span></a>
+      <a href="/work/world-building/?scene=ecology" class="field-world-image field-world-coast"><img src="/media/ecology-1400.webp" srcset="/media/ecology-800.webp 800w, /media/ecology-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 65vw" width="1400" height="599" loading="lazy" alt="Colossal prehistoric turtle emerging from a coastal ecosystem with waterfalls and animal herds"/><span>02 / Living coast</span></a>
+    </div>}
+    {!showMedia && <div class="field-world-public"><p>Explore the visual decisions behind imagined environments and movement.</p><a href="/work/world-building/">Explore world-building ↗</a></div>}
+    <div class="field-world-after wrap"><div class="field-world-process"><span class="eyebrow">A practice of construction</span><p>Study the environment. Develop visual elements. Assign references a role. Explore the composition. Test movement within the space.</p></div><div class="field-animal-video">{hasVideo('tiger') ? <PortfolioVideo name="tiger" label="Tiger movement experiment" caption="Animal movement study · native controls"/> : <p class="field-public-note">Animal movement is explored as part of the world-building practice.</p>}</div></div>
+    <div class="field-world-link wrap"><a class="field-arrow-link" href="/work/world-building/">Enter the world-building room <span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section class="field-independent wrap" aria-labelledby="field-independent-title">
+    <div class="field-independent-head"><p class="eyebrow">04 / Commercial &amp; creator work</p><h2 id="field-independent-title">Make the idea<br/><em>easy to feel.</em></h2><p>Product stories and creator-style explorations. Independent concepts are labeled as speculative work.</p></div>
+    <div class="field-independent-media">
+      {hasAsset('product.jpg') && <a class="field-product-poster" href="/work/commercial/"><img src="/media/product.jpg" width="1280" height="720" loading="lazy" alt="Product-focused commercial creative experiment"/><span><small>Independent / spec</small><strong>Product, in the story.</strong></span></a>}
+      {hasAsset('ugc.jpg') && <a class="field-ugc-poster" href="/work/ugc-research/"><img src="/media/ugc.jpg" width="720" height="1280" loading="lazy" alt="Portrait creator-style product demonstration experiment"/><span><small>Research-led UGC</small><strong>Performance with a point of view.</strong></span></a>}
+      {!showMedia && <p class="field-public-note">Explore independent commercial and creator-style experiments.</p>}
+    </div>
+    <div class="field-work-links"><a href="/work/commercial/">Product storytelling <span>Independent / spec ↗</span></a><a href="/work/ugc-research/">Research-led UGC <span>Creative process ↗</span></a></div>
+  </section>
+
+  <section class="field-research" id="research" aria-labelledby="field-research-title"><div class="wrap">
+    <header class="field-research-head"><div><p class="eyebrow">05 / Creative R&amp;D</p><h2 id="field-research-title">Look closer.<br/><em>Make with intent.</em></h2></div><p>Four connected practices, shown through their actual evidence and limits.</p></header>
+    <div class="field-research-grid">
+      <a class="field-research-tile field-research-ugc" href="/work/ugc-research/"><span class="field-research-mark">A</span><p class="eyebrow">Research-led UGC</p><h3>From audience need<br/>to a useful hook.</h3><p>Market and product context → angle → script → performance → generation → review → proposed testing.</p><b>Explore the workflow ↗</b></a>
+      <a class="field-research-tile field-research-behaviour" href="/work/behaviour/"><span class="field-research-mark">B</span><p class="eyebrow">Human performance</p><h3>Direct the<br/>observable.</h3><p>Attention, gaze, gesture, speech timing, posture and continuity.</p><b>{hasVideo('behaviour-sound') ? 'Watch the comparison ↗' : 'Explore the comparison ↗'}</b></a>
+      <a class="field-research-tile field-research-reference" href="/work/reference-control/"><span class="field-research-mark">C</span><p class="eyebrow">Multimodal control</p><h3>One reference.<br/>One assigned job.</h3><p>Source of truth → scoped change → preservation → acceptance check.</p><b>See the method ↗</b></a>
+      <a class="field-research-tile field-research-inspection" href="/work/video-inspection/"><span class="field-research-mark">D</span><p class="eyebrow">Commercial video inspection</p><h3>Inspect. Record.<br/>Reinspect.</h3><p>Framework in development; no completed scorecard or benchmark is claimed.</p><b>Explore the framework ↗</b></a>
+    </div>
+    <div class="field-behaviour-proof">{hasVideo('behaviour-sound') && <PortfolioVideo name="behaviour-sound" label="Comparison of emotion-led and behaviour-led performance direction" caption="16-second comparison with original dialogue and English captions"/>}<div><p class="eyebrow">A small, exploratory comparison</p><h3>Make direction<br/><em>visible.</em></h3><p>Three takes share a starting image and spoken line. Take A is emotion-led; B and C describe behaviour. Take B has a reported product-handling and arm continuity issue.</p><p class="field-limit">The reported optical-flow difference is exploratory, not an independently reproduced naturalness score. No campaign outcome is established.</p></div></div>
+  </div></section>
+
+  <section class="field-software wrap"><div><p class="eyebrow">06 / Software project</p><h2>StudySnap</h2><p>A browser-first learning project: an additional expression of creative problem-solving through software.</p></div><div class="field-software-links"><a href="https://studysnap-recruiter-demo.vercel.app/">Visit the live recruiter demo ↗</a><a href="https://github.com/chetturukhaleel/studysnap-ai-portfolio">View the source on GitHub ↗</a></div></section>
+
+  <section class="field-about wrap" id="about"><p class="eyebrow">About / Chetturu Khaleel</p><div><h2>Creative work<br/>with a <em>technical eye.</em></h2><p>I work across AI filmmaking, visual worlds, commercial creative and research—connecting image-making with the systems that help shape it.</p><a href="mailto:khaleelchetturu@gmail.com">Start a conversation ↗</a></div></section>
+  <script is:inline set:html={mediaScript} />
+</Base>

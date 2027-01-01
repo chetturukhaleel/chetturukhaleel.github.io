@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { hasVideo } from '../lib/media.mjs';
+import PortfolioVideo from './PortfolioVideo.astro';
+import mediaScript from '../scripts/media-controls.js?raw';
+
+interface Props {
+  title: string;
+  label: string;
+  description: string;
+  media: 'swallow' | 'ababil';
+  accent: string;
+}
+
+const { title, label, description, media, accent } = Astro.props;
+const showMedia = hasVideo(media);
+---
+<Base title={`${title} | Chetturu Khaleel`} description={description}>
+
+  <article class={`film-room film-room-${accent}`}>
+    <div class="film-room-top wrap"><a class="back" href="/#work">← Selected work</a><p class="eyebrow">{label}</p></div>
+    <header class="film-room-title wrap"><h1>{title}</h1><p>{description}</p></header>
+    <div class="film-room-screen">
+      {showMedia ? <PortfolioVideo name={media} label={`${title}, silent portfolio cut`} caption="Silent portfolio cut" /> : <div class="film-room-public"><p>Film footage is not currently available here.</p></div>}
+    </div>
+    <div class="film-room-foot wrap"><p class="eyebrow">Viewing note</p><p>{showMedia ? (media === 'swallow' ? 'The pre-production package is a separate planning artifact; its documented stages are not presented as a verified scene-by-scene account of this cut.' : 'The description is limited to what is verified in the available material.') : 'Film footage is not currently available on this page.'}</p><a href="/#work">Return to the exhibition ↗</a></div>
+  </article>
+  {showMedia && <script is:inline set:html={mediaScript} />}
+</Base>

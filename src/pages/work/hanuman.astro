@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+const shots = [
+  { start: 15, end: 16, time: '00:15–00:16', title: 'In the mountains', description: 'Hanuman against a mountainous environment.' },
+  { start: 36, end: 37, time: '00:36–00:37', title: 'Bound from above', description: 'Top-down chained Hanuman composition.' },
+  { start: 40, end: 44, time: '00:40–00:44', title: 'Fire and action', description: 'Cinematic fire and action sequence.' },
+  { start: 44, end: 58, time: '00:44–00:58', title: 'The Himalayan sequence', description: 'Animal movement, environmental storytelling and character reveal.' },
+  { start: 62, end: 63, time: '01:02–01:03', title: 'Supporting the mountain', description: 'Hanuman catching and supporting a mountain.' },
+];
+---
+<Base title="Chiranjeevi Hanuman — The Eternal | Chetturu Khaleel" description="Selected AI Artist contributions to Chiranjeevi Hanuman — The Eternal, shown in the official teaser.">
+
+  <article class="field-case field-case-hanuman">
+    <header class="field-case-head wrap"><a class="back" href="/#films">← Selected films</a><p class="eyebrow">Professional film / collaborative production</p><h1>Chiranjeevi Hanuman<br/><em>— The Eternal</em></h1><p class="field-case-intro">I contributed as an AI Artist at Galleri5, the film’s technology partner. Star Studio18 and Collective Historyverse present the film in association with Abundantia Entertainment.</p></header>
+    <section class="field-hanuman-official wrap" aria-labelledby="hanuman-official-title"><header><div><p class="eyebrow">Official teaser / YouTube</p><h2 id="hanuman-official-title">Selected Shot <em>Contributions</em></h2></div><p>Choose a shot to load that part of the official teaser, or open its timecode directly on YouTube.</p></header><div class="field-hanuman-player" id="player-shell"><div class="field-hanuman-facade" id="player-facade"><span class="eyebrow">Chiranjeevi Hanuman — The Eternal</span><button type="button" id="play-full">Load official teaser <span aria-hidden="true">▶</span></button></div></div><div class="field-hanuman-player-actions"><button type="button" id="load-full-again">Load full official teaser</button><a href="https://youtu.be/_Z6Rw-4HBe4">Watch official teaser on YouTube ↗</a></div><ol class="field-shot-list" aria-label="Five selected shot contributions">{shots.map(shot => <li><button type="button" class="shot-select" data-start={shot.start} data-end={shot.end} aria-pressed="false"><span>{shot.time}</span><strong>{shot.title}</strong><span>{shot.description}</span></button><a href={`https://youtu.be/_Z6Rw-4HBe4?t=${shot.start}`}>Watch on YouTube ↗</a></li>)}</ol><p class="field-limit">Contribution ranges refer to the official YouTube timeline. Selecting a moment opens that source; playback may seek near a keyframe and can continue beyond the selected range.</p></section>
+  </article>
+  <script>
+    const shell = document.querySelector<HTMLElement>('#player-shell');
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('.shot-select')];
+    function loadPlayer(start?: number, end?: number) {
+      if (!shell) return;
+      const iframe = document.createElement('iframe');
+      const params = new URLSearchParams({ playsinline: '1', rel: '0' });
+      if (start !== undefined) params.set('start', String(start));
+      if (end !== undefined) params.set('end', String(end));
+      iframe.src = `https://www.youtube-nocookie.com/embed/_Z6Rw-4HBe4?${params}`;
+      iframe.title = 'Official Chiranjeevi Hanuman — The Eternal teaser';
+      iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      shell.replaceChildren(iframe);
+    }
+    function loadFull() { buttons.forEach(button => button.setAttribute('aria-pressed', 'false')); loadPlayer(); }
+    document.querySelector('#play-full')?.addEventListener('click', loadFull);
+    document.querySelector('#load-full-again')?.addEventListener('click', loadFull);
+    buttons.forEach(button => button.addEventListener('click', () => { buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button))); loadPlayer(Number(button.dataset.start), Number(button.dataset.end)); }));
+  </script>
+</Base>

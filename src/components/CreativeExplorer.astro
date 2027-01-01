@@ -1,0 +1,23 @@
+---
+import { hasAsset, hasVideo } from '../lib/media.mjs';
+const works = [
+ {name:'world',title:'Imagined terrain',type:'image',category:'World-building',description:'An exploratory landscape built around terrain and atmosphere.',alt:'An imagined rocky landscape with pools and monumental formations'},
+ {name:'ecology',title:'A living landscape',type:'image',category:'World-building',description:'An imagined ecosystem at cinematic scale.',alt:'A giant turtle-like landform and herds in a coastal landscape'},
+ {name:'swallow',title:'SWALLOW · Part 1',type:'video',category:'Narrative film',description:'A night-shift encounter reopens a disappearance. Silent portfolio cut.',alt:'A scene from SWALLOW'},
+ {name:'ababil',title:'ABABIL Epic',type:'video',category:'Cinematic film',description:'A cinematic film.',alt:'A scene from ABABIL Epic'},
+ {name:'tiger',title:'Tiger movement',type:'video',category:'Motion experiment',description:'An exploratory animal movement test. This motion study is silent.',alt:'Tiger movement test'},
+ {name:'product',title:'Product storytelling',type:'video',category:'Commercial / spec',description:'An independent product storytelling experiment, not a commissioned campaign.',alt:'Product storytelling experiment'},
+ {name:'ugc',title:'Creator-style serum',type:'video',category:'UGC / spec',description:'An independent creator-style advertising experiment.',alt:'Creator-style serum experiment'},
+ {name:'behaviour-sound',title:'Directing behaviour',type:'video',category:'Creative research',description:'A small comparison of emotion-word and behaviour-led instructions, not a naturalness benchmark.',alt:'Side-by-side performance comparison'}
+].filter(work => work.type === 'image' || hasVideo(work.name));
+const { showMedia = false } = Astro.props;
+const first = works[0];
+---
+{showMedia ? <>
+<section class="work-explorer wrap" aria-labelledby="work-explorer-title" data-explorer>
+ <div class="explorer-intro"><div><p class="eyebrow">Selected work / Portfolio</p><h2 id="work-explorer-title">Explore the <em>work.</em></h2></div><p>Choose an image or video to inspect.</p></div>
+ <div class="explorer-layout"><div class="explorer-stage"><div class="explorer-display" data-display><img src="/media/world-1600.webp" srcset="/media/world-800.webp 800w, /media/world-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 65vw" alt={first.alt} width="1600" height="685" loading="lazy"/></div><div class="explorer-caption" aria-live="polite" aria-atomic="true"><div><p class="eyebrow" data-category>{first.category}</p><h3 data-title>{first.title}</h3><p data-description>{first.description}</p></div><div class="explorer-nav"><button type="button" data-prev aria-label="Previous project">←</button><button type="button" data-next aria-label="Next project">→</button></div></div></div>
+ <div class="explorer-list" aria-label="Choose a project">{works.map((work,i)=><button type="button" data-work data-name={work.name} data-title={work.title} data-kind={work.type} data-category={work.category} data-description={work.description} data-alt={work.alt} data-captions={hasAsset(`${work.name}.en.vtt`) ? `/media/${work.name}.en.vtt` : undefined} aria-pressed={i===0?'true':'false'}><span>{work.category}</span><strong>{work.title}</strong><b aria-hidden="true">↗</b></button>)}</div></div>
+ <p class="explorer-help">Videos load when you press play.</p>
+</section>
+</> : <section class="work-explorer wrap field-public-index" aria-labelledby="work-explorer-title"><div class="explorer-intro"><div><p class="eyebrow">Selected work</p><h2 id="work-explorer-title">A practice across <em>forms.</em></h2></div><p>Explore film, world-building and software through selected project pages and public sources.</p></div><div class="field-public-index-links"><a href="https://youtu.be/_Z6Rw-4HBe4">Chiranjeevi Hanuman — official teaser ↗</a><a href="/work/swallow/">SWALLOW — director’s cut ↗</a><a href="/work/ababil/">ABABIL EPIC ↗</a><a href="/work/world-building/">World-building ↗</a><a href="https://studysnap-recruiter-demo.vercel.app/">StudySnap live demo ↗</a></div></section>}

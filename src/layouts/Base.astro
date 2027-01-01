@@ -1,0 +1,13 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string; noIndex?: boolean }
+const { title, description, noIndex = false } = Astro.props;
+
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content={description}/><meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow'}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><title>{title}</title></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="header wrap"><a class="brand" href="/" aria-label="Chetturu Khaleel, home">CK<span> / </span><small>AI CREATIVE</small></a><nav aria-label="Main navigation"><a href="/#work">Work</a><a href="/#research">Research</a><a href="/#about">About</a><a class="nav-contact" href="mailto:khaleelchetturu@gmail.com">Contact ↗</a></nav></header><main id="main"><slot /></main><footer class="footer wrap"><div><p class="eyebrow">Have a project in mind?</p><a class="footer-email" href="mailto:khaleelchetturu@gmail.com">Let’s make something<br/><em>worth feeling.</em> ↗</a></div><div class="footer-bottom"><span>Chetturu Khaleel · AI Creative</span><div><a href="https://www.linkedin.com/in/chetturu-khaleel-25a96b266">LinkedIn ↗</a><a href="https://github.com/chetturukhaleel">GitHub ↗</a><a href="mailto:khaleelchetturu@gmail.com">Email ↗</a></div></div></footer><script>
+const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => { entries.forEach(entry => { if (!entry.isIntersecting && entry.target instanceof HTMLVideoElement) entry.target.pause(); }); }, {threshold:0.01}) : null;
+document.addEventListener('play', event => { const video = event.target; if (!(video instanceof HTMLVideoElement)) return; document.querySelectorAll('video').forEach(other => { if (other !== video) other.pause(); }); observer?.observe(video); }, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) document.querySelectorAll('video').forEach(video => video.pause()); });
+</script></body></html>

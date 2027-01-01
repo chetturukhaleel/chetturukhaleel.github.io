@@ -1,0 +1,8 @@
+---
+import { hasAsset } from '../lib/media.mjs';
+
+interface Props { name: string; label: string; caption: string; }
+const { name, label, caption } = Astro.props;
+const captions = `${name}.en.vtt`;
+---
+<figure class="portfolio-video"><div class="portfolio-video-frame"><video controls preload="none" playsinline poster={`/media/${name}.jpg`} data-portfolio-video={name} aria-label={label}>{hasAsset(captions) && <track kind="captions" src={`/media/${captions}`} srclang="en" label="English"/>}</video><button type="button" class="portfolio-play" data-load-video={name} aria-label={`Load ${label}`}>▶ <span>Load film</span></button></div><figcaption>{caption}</figcaption></figure>

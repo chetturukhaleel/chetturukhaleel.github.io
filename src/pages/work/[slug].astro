@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { hasAsset, hasVideo } from '../../lib/media.mjs';
+import PortfolioVideo from '../../components/PortfolioVideo.astro';
+import WorldBuildingFeature from '../../components/WorldBuildingFeature.astro';
+import mediaScript from '../../scripts/media-controls.js?raw';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() { return projects.map(project => ({ params: { slug: project.slug }, props: { project } })); }
+const { project } = Astro.props;
+const showMedia = hasAsset('world-1600.webp') && hasAsset('world-800.webp') && hasAsset('ecology-1400.webp') && hasAsset('ecology-800.webp');
+const flows: Record<string, string[]> = {
+  'ugc-research': ['Audience + product context', 'Creative angle + hook', 'Script + product proof', 'Human performance', 'AI generation + edit', 'Quality review', 'Proposed creative testing'],
+  'reference-control': ['Base image / source of truth', 'Reference role', 'Target region', 'Allowed change', 'Preservation locks', 'Acceptance check'],
+  'video-inspection': ['Inspect', 'Record timestamped evidence', 'Diagnose', 'Research craft response', 'Propose correction', 'Approve', 'Reinspect'],
+};
+---
+<Base title={`${project.title} ${project.emphasis} | Chetturu Khaleel`} description={project.intro}>
+
+  {project.slug === 'world-building' ? <WorldBuildingFeature showMedia={showMedia}/> : <article class:list={["field-case", `field-case-${project.slug}`]}>
+    <header class="field-case-head wrap"><a class="back" href="/#work">← Selected work</a><p class="eyebrow">{project.category}</p><h1>{project.title}<br/><em>{project.emphasis}</em></h1><p class="field-case-intro">{project.intro}</p></header>
+
+    {hasVideo('product') && project.slug === 'commercial' && <section class="field-case-opening field-commercial-opening wrap"><div><p class="eyebrow">Independent / speculative creative</p><h2>Product<br/><em>in the story.</em></h2><p>Product-focused creative experiment. Not a commissioned campaign or brand endorsement.</p></div><PortfolioVideo name="product" label="Independent product storytelling experiment" caption="Product-led visual experiment · silent cut"/></section>}
+
+    {hasVideo('ugc') && project.slug === 'ugc-research' && <section class="field-case-opening field-ugc-opening wrap"><div><p class="eyebrow">Research → production → review</p><h2>Earn attention<br/><em>with a reason.</em></h2><p>Research and formats inform creative decisions; no advertising-performance result is claimed.</p><PortfolioVideo name="ugc" label="Creator-style product experiment" caption="Portrait UGC creative · speculative experiment · original playback controls"/></div><ol class="field-workflow" aria-label="Research-led UGC workflow">{flows['ugc-research'].map((step, i) => <li><span>0{i + 1}</span>{step}</li>)}</ol></section>}
+
+    {hasVideo('behaviour-sound') && project.slug === 'behaviour' && <section class="field-case-opening field-behaviour-opening wrap"><div class="field-case-statement"><p class="eyebrow">A / B / C · shared starting image and spoken line</p><h2>Describe what<br/>the person <em>does.</em></h2><p>Take A uses emotion-led wording. Takes B and C use behaviour-led direction. Take B has a reported product-handling and arm continuity issue.</p><div class="field-cue-line"><span>Attention</span><span>Gaze</span><span>Expression</span><span>Gesture</span><span>Speech timing</span><span>Posture</span><span>Continuity</span></div></div><PortfolioVideo name="behaviour-sound" label="Emotion-led and behaviour-led human performance comparison" caption="Original dialogue plays first from the emotion-led take, then the behaviour-led take. English captions are available."/></section>}
+
+    {hasAsset('world-input-b.webp') && project.slug === 'reference-control' && <section class="field-case-opening field-reference-opening wrap"><div><p class="eyebrow">A documented prompting method</p><h2>One reference.<br/><em>One job.</em></h2><p>Keep the base as source of truth. Assign a reference to a specific target and protect unrelated properties.</p></div><ol class="field-workflow field-reference-flow" aria-label="Reference-control workflow">{flows['reference-control'].map((step, i) => <li><span>0{i + 1}</span>{step}</li>)}</ol><details class="field-evidence-disclosure"><summary>Inspect a source-derived reference board <span aria-hidden="true">↗</span></summary><figure><img src="/media/world-input-b.webp" width="1000" height="1200" loading="lazy" alt="Source-derived reference board that separates environment, subject, sky, terrain and material roles"/><figcaption>Reference-role example. The evidence does not establish a quantified pass rate.</figcaption></figure></details></section>}
+
+    {hasVideo('product') && project.slug === 'video-inspection' && <section class="field-case-opening field-inspection-opening wrap"><div><p class="eyebrow">Framework in development</p><h2>See the issue.<br/><em>Show the evidence.</em></h2><p>No completed scored inspection is established. The supplied video is illustrative material, not an audited specimen.</p><PortfolioVideo name="product" label="Illustrative commercial video specimen, not a scored inspection" caption="Illustrative material only · no defect or score is claimed"/></div><ol class="inspection-dimensions"><li>Subject + identity</li><li>Product integrity</li><li>Anatomy + interaction</li><li>Spatial placement</li><li>Temporal stability</li><li>Environment continuity</li><li>Lighting + colour</li><li>Motion quality</li><li>Visual artifacts</li><li>Commercial presentation</li></ol></section>}
+
+    <section class="field-case-notes wrap">
+      <header><p class="eyebrow">{project.role}</p><h2>{project.question}</h2></header>
+      <div class="field-case-steps">{project.sections.map((section, i) => <article><span>0{i + 1}</span><div><h3>{section.title}</h3><p>{section.body}</p></div></article>)}</div>
+      <details class="field-limits"><summary>Evidence and scope</summary><p>{project.limitation}</p></details>
+    </section>
+    {project.slug === 'studysnap' && <section class="field-study-links wrap"><a href="https://studysnap-recruiter-demo.vercel.app/">Visit the live recruiter demo ↗</a><a href="https://github.com/chetturukhaleel/studysnap-ai-portfolio">View GitHub source ↗</a></section>}
+    <nav class="field-case-related wrap" aria-label="Continue exploring"><p class="eyebrow">Continue exploring</p>{project.related.map(link => <a href={link.href}>{link.label}<span aria-hidden="true">↗</span></a>)}</nav>
+  </article>}
+  <script is:inline set:html={mediaScript}/>
+</Base>

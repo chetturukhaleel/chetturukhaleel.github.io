@@ -1,0 +1,130 @@
+---
+import { hasAsset, hasVideo } from '../lib/media.mjs';
+interface Props { showMedia: boolean }
+const { showMedia } = Astro.props;
+const scenes = [
+  { key: 'terrain', title: 'The mineral valley', src: '/media/world-1600.webp', srcset: '/media/world-800.webp 800w, /media/world-1600.webp 1600w', width: 1600, height: 685, alt: 'An immense rocky landscape with natural stone bridges, mineral pools and distant mountains', note: 'Stone bridges, mineral pools and immense terrain.' },
+  { key: 'ecology', title: 'The living coast', src: '/media/ecology-1400.webp', srcset: '/media/ecology-800.webp 800w, /media/ecology-1400.webp 1400w', width: 1400, height: 599, alt: 'A colossal turtle-like landform rising from a coastal ecosystem with waterfalls and animal herds', note: 'A monumental creature-form within a coastal ecosystem.' },
+];
+---
+<section class="world-lab" aria-labelledby="world-lab-title">
+  {showMedia ? <>
+    <div class="world-lab-heading wrap">
+      <p class="eyebrow">World-building / selected compositions</p>
+      <h2 id="world-lab-title">Start with the <em>world.</em></h2>
+      <p>Two environments, explored through terrain, scale, material and atmosphere.</p>
+    </div>
+    <figure class="world-stage" data-world-stage aria-labelledby="world-stage-caption">
+      <div class="world-stage-image"><img data-world-image src={scenes[0].src} srcset={scenes[0].srcset} sizes="100vw" width={scenes[0].width} height={scenes[0].height} alt={scenes[0].alt} fetchpriority="high"/></div>
+      <figcaption id="world-stage-caption" class="world-stage-caption wrap">
+        <div><p class="eyebrow" data-world-kicker>01 / Landscape composition</p><h3 data-world-title aria-live="polite" aria-atomic="true">{scenes[0].title}</h3><p data-world-note>{scenes[0].note}</p></div>
+        <div class="world-stage-actions"><button type="button" data-world-open>Inspect composition</button><nav aria-label="Choose a world composition">{scenes.map((scene, index) => <button type="button" data-world-scene={scene.key} data-title={scene.title} data-src={scene.src} data-srcset={scene.srcset} data-width={scene.width} data-height={scene.height} data-alt={scene.alt} data-note={scene.note} aria-pressed={index === 0 ? 'true' : 'false'}><span>0{index + 1}</span>{scene.title}</button>)}</nav></div>
+      </figcaption>
+    </figure>
+    <dialog class="world-inspection" data-world-dialog aria-labelledby="world-dialog-title">
+      <div class="world-inspection-head"><h3 id="world-dialog-title" data-dialog-title>{scenes[0].title}</h3><button type="button" data-world-close aria-label="Close image inspection">Close <span aria-hidden="true">×</span></button></div>
+      <img data-dialog-image alt=""/>
+    </dialog>
+
+    <section class="world-process wrap" aria-labelledby="world-process-title">
+      <header class="world-process-heading"><div><p class="eyebrow">Reference material / exploratory inputs</p><h2 id="world-process-title">Before the <em>landscape.</em></h2></div><p>{hasAsset('world-input-a.webp') && hasAsset('world-input-b.webp') ? 'Input boards name the visual roles being explored. They are reference material, distinct from the selected world compositions.' : 'Explore the visual roles used to shape a coherent environment.'}</p></header>
+      {hasAsset('world-input-a.webp') && hasAsset('world-input-b.webp') && <div class="input-board-view" data-board-view>
+        <figure class="input-board-image"><img data-board-image src="/media/world-input-a.webp" width="1000" height="1040" loading="lazy" alt="Reference board showing a base landscape alongside organic mineral, vegetation, membrane material and sky or atmosphere studies"/><figcaption data-board-caption>Input board 01 · Base image, material and atmosphere studies</figcaption></figure>
+        <div class="input-board-list" role="group" aria-label="Select a source-derived input board">
+          <button type="button" data-board-select data-src="/media/world-input-a.webp" data-width="1000" data-height="1040" data-alt="Reference board showing a base landscape alongside organic mineral, vegetation, membrane material and sky or atmosphere studies" data-caption="Input board 01 · Base image, material and atmosphere studies" aria-pressed="true"><span>01</span><strong>Base + elements</strong><small>Organic mineral · vegetation · membrane · atmosphere</small></button>
+          <button type="button" data-board-select data-src="/media/world-input-b.webp" data-width="1000" data-height="1200" data-alt="Reference board labeling master world, elephant, sky, canyon, vegetation, membrane and rock specimen images" data-caption="Input board 02 · Master world, figure and environment references" aria-pressed="false"><span>02</span><strong>World + subject</strong><small>Master world · elephant · sky · canyon · material studies</small></button>
+          <p>These boards document reference order and assigned visual roles. They do not establish a one-to-one generation chain for either final composition.</p>
+        </div>
+      </div>
+      }
+      <div class="world-method"><p class="eyebrow">A visual construction practice</p><ol aria-label="World-building workflow"><li>Study a base environment</li><li>Develop individual visual elements</li><li>Assign references to specific roles</li><li>Explore a coherent composition</li><li>Test movement in the space</li></ol><a class="show-link" href="/work/reference-control/">See how reference roles are bounded ↗</a></div>
+    </section>
+
+    {hasVideo('tiger') && <section class="world-motion wrap" aria-labelledby="world-motion-title">
+      <div class="world-motion-copy"><p class="eyebrow">Animal movement / portfolio</p><h2 id="world-motion-title">A creature belongs to <em>its space.</em></h2><p>The tiger movement test adds motion to the environment study. It is a visual experiment, not a validated simulation.</p><a href="/#work-explorer-title">Find it in the work explorer ↗</a></div>
+      <figure class="world-motion-player"><div class="world-motion-frame"><video controls preload="none" playsinline poster="/media/tiger.jpg" data-portfolio-video="tiger" aria-label="Tiger movement experiment, portfolio"></video><button type="button" class="portfolio-play" data-load-video="tiger" aria-label="Load tiger movement experiment">▶ <span>Load movement test</span></button></div><figcaption>Poster first · playback begins only when requested · this movement study is silent.</figcaption></figure>
+    </section>}
+  </> : <div class="world-public-safe wrap"><p class="eyebrow">Creative cinema / world-building</p><h2 id="world-lab-title">Worlds begin with <em>visual decisions.</em></h2><p>The practice explores landscape, material references and animal movement through visual experimentation.</p><a href="/#work">Return to selected work ↗</a></div>}
+</section>
+
+{showMedia && <script>
+const sceneButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-world-scene]')];
+const worldTitle = document.querySelector('[data-world-title]');
+const worldNote = document.querySelector('[data-world-note]');
+const worldDialog = document.querySelector<HTMLDialogElement>('[data-world-dialog]');
+const dialogImage = document.querySelector<HTMLImageElement>('[data-dialog-image]');
+const dialogTitle = document.querySelector('[data-dialog-title]');
+let worldRequest = 0;
+let boardRequest = 0;
+function swapWorld(button: HTMLButtonElement) {
+  const activeImage = document.querySelector('[data-world-image]');
+  const stage = document.querySelector('.world-stage-image');
+  if (!activeImage || !stage) return;
+  const source = button.dataset.src;
+  const title = button.dataset.title;
+  if (!source || !title) return;
+  const image = new Image();
+  const request = ++worldRequest;
+  image.srcset = button.dataset.srcset || '';
+  image.sizes = '100vw';
+  image.width = Number(button.dataset.width || 0);
+  image.height = Number(button.dataset.height || 0);
+  image.alt = button.dataset.alt || '';
+  image.className = 'world-scene-enter';
+  image.addEventListener('load', () => {
+    if (request !== worldRequest) return;
+    sceneButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    stage.replaceChildren(image);
+    image.dataset.worldImage = '';
+    stage.classList.remove('is-switching');
+    if (worldTitle) worldTitle.textContent = title;
+    if (worldNote) worldNote.textContent = button.dataset.note || '';
+    const caption = document.querySelector('[data-world-kicker]');
+    if (caption) caption.textContent = button.dataset.worldScene === 'ecology' ? '02 / Ecological composition' : '01 / Landscape composition';
+  }, { once: true });
+  image.addEventListener('error', () => { if (request === worldRequest) stage.classList.remove('is-switching'); }, { once: true });
+  stage.classList.add('is-switching');
+  image.src = source;
+}
+sceneButtons.forEach(button => button.addEventListener('click', () => swapWorld(button)));
+if (new URLSearchParams(location.search).get('scene') === 'ecology') {
+  const ecology = sceneButtons.find(button => button.dataset.worldScene === 'ecology');
+  if (ecology) swapWorld(ecology);
+}
+document.querySelector('[data-world-open]')?.addEventListener('click', () => {
+  const active = sceneButtons.find(button => button.getAttribute('aria-pressed') === 'true');
+  if (!active || !dialogImage || !worldDialog) return;
+  dialogImage.src = active.dataset.src || '';
+  dialogImage.alt = active.dataset.alt || '';
+  if (dialogTitle) dialogTitle.textContent = active.dataset.title || 'World composition';
+  worldDialog.showModal();
+});
+document.querySelector('[data-world-close]')?.addEventListener('click', () => worldDialog?.close());
+document.querySelectorAll<HTMLButtonElement>('[data-board-select]').forEach(button => button.addEventListener('click', () => {
+  const image = document.querySelector<HTMLImageElement>('[data-board-image]');
+  const caption = document.querySelector('[data-board-caption]');
+  const view = document.querySelector('[data-board-view]');
+  if (!image || !button.dataset.src) return;
+  image.classList.add('is-swapping');
+  view?.setAttribute('aria-busy', 'true');
+  const next = new Image();
+  const request = ++boardRequest;
+  next.addEventListener('load', () => {
+    if (request !== boardRequest) return;
+    image.src = button.dataset.src || '';
+    image.width = Number(button.dataset.width || 1000);
+    image.height = Number(button.dataset.height || 1000);
+    image.alt = button.dataset.alt || '';
+    image.classList.remove('is-swapping');
+    view?.removeAttribute('aria-busy');
+    document.querySelectorAll('[data-board-select]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    if (caption) caption.textContent = button.dataset.caption || '';
+  }, { once: true });
+  next.addEventListener('error', () => {
+    if (request !== boardRequest) return;
+    image.classList.remove('is-swapping');
+    view?.removeAttribute('aria-busy');
+  }, { once: true });
+  next.src = button.dataset.src;
+}));
+</script>}
